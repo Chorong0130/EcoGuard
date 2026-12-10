@@ -1,0 +1,46 @@
+# ── Node.js ─────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.local
+
+# ── 환경 변수 / 비밀값 ───────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ── 모델 가중치 (실행 시 자동 다운로드) ──────────────────
+*.pt
+*.onnx
+
+# ── OS / 편집기 ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# ── 실행 산출물 ─────────────────────────────────────────
+*.log
+ecoguard_camera_latest.jpg

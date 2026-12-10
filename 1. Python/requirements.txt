@@ -1,0 +1,20 @@
+# 라즈베리파이에서 센서 수집 스크립트가 import 하는 패키지
+# Raspberry Pi OS + Python 3.11 기준
+
+# 공통 (GPIO 번호 매핑 제공)
+adafruit-blinka
+
+# send_dht22.py
+adafruit-circuitpython-dht
+
+# send_pir.py
+gpiozero
+
+# send_mpu6050.py (I2C)
+smbus2
+
+# send_ir_*.py (38kHz 캐리어 직접 생성)
+pigpio
+
+# send_camera.py (사람 감지)
+ultralytics
