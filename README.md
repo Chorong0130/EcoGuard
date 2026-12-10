@@ -34,12 +34,13 @@ EcoGuard 는 이 두 가지를 각각 독립적으로 판단하고, 두 판단�
 ```mermaid
 flowchart LR
     subgraph EDGE["라즈베리파이 · 센서 노드"]
+        direction TB
         DHT["DHT22 ×2<br/>실내 / 송풍구"]
         PIR["PIR ×4<br/>GPIO 17·27·22·23"]
         MPU["MPU6050<br/>I2C 진동"]
-        CAM["CSI 카메라<br/>+ YOLO11n"]
-        IR["IR LED<br/>GPIO18 · 38kHz"]
+        CAM["CSI 카메라 + YOLO11n"]
         COL["수집 스크립트<br/>send_*.py"]
+        IR["IR LED<br/>GPIO18 · 38kHz"]
         IRS["IR 제어 서버<br/>:5000"]
         DHT --> COL
         PIR --> COL
@@ -49,25 +50,21 @@ flowchart LR
     end
 
     subgraph SERVER["웹 서버 · Node.js :3000"]
+        direction TB
         API["Express API<br/>27개 엔드포인트"]
-        ENGINE["판단 로직<br/>재실 · 가동 · 누출 · 과냉난방"]
-        AUTH["세션 · 디바이스 토큰<br/>레이트 리밋"]
+        ENGINE["판단 로직<br/>재실 · 가동<br/>누출 · 과냉난방"]
+        DB[("MySQL<br/>ecoguard · 27 tables")]
         API --> ENGINE
-        API --> AUTH
+        API --> DB
     end
 
-    subgraph WEB["대시보드 · React + Vite :5173"]
-        UI["메인 화면<br/>에너지 통계<br/>로그"]
-    end
-
-    DB[("MySQL<br/>ecoguard · 27 tables")]
+    WEB["웹 대시보드<br/>React + Vite :5173"]
     KMA["기상청 초단기실황<br/>공공데이터포털"]
 
     COL -- "POST /api/*/readings/test<br/>X-Device-Token" --> API
-    API --> DB
     KMA --> API
     API -- "POST /ir/command<br/>X-IR-Token" --> IRS
-    UI <-- "REST · 5~15초 폴링" --> API
+    WEB <-- "REST · 5~15초 폴링" --> API
 ```
 
 ### 에너지 누출 판정부터 차단까지
