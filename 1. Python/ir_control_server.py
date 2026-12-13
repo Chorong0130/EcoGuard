@@ -9,7 +9,16 @@ PORT = 5000
 
 IR_TOKEN = os.environ.get("ECOGUARD_IR_TOKEN", "")
 
-SCRIPT_DIR = Path.home() / "Desktop"
+SCRIPT_DIR = Path(
+    os.environ.get("ECOGUARD_IR_SCRIPT_DIR") or str(Path.home() / "Desktop")
+).expanduser()
+
+if not SCRIPT_DIR.is_dir():
+    print(
+        f"[경고] IR 스크립트 디렉터리가 존재하지 않습니다: {SCRIPT_DIR}. "
+        "ECOGUARD_IR_SCRIPT_DIR 환경변수로 변경할 수 있습니다.",
+        flush=True
+    )
 
 COMMANDS = {
     "POWER_OFF": "send_ir_powerOFF.py",

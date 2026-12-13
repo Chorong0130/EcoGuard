@@ -228,10 +228,11 @@ python3 "1. Python/send_mpu6050.py"
 python3 "1. Python/send_camera.py"      # ultralytics 가 yolo11n.pt 를 자동 내려받습니다
 ```
 
-IR 제어 서버는 IR 송신 스크립트가 있는 폴더(기본값 `~/Desktop`)에서 실행합니다.
+IR 제어 서버는 IR 송신 스크립트가 있는 폴더에서 실행합니다. 기본값은 `~/Desktop` 이고, 다른 폴더에 두었다면 `ECOGUARD_IR_SCRIPT_DIR` 로 알려 주면 됩니다. 폴더를 찾지 못하면 시작할 때 경고를 한 줄 출력하고 서버는 그대로 뜹니다.
 
 ```bash
 export ECOGUARD_IR_TOKEN="<서버와 동일한 토큰>"
+export ECOGUARD_IR_SCRIPT_DIR="$HOME/Desktop"   # 선택: IR 송신 스크립트 폴더
 python3 "1. Python/ir_control_server.py"   # :5000
 ```
 
