@@ -51,7 +51,7 @@ flowchart LR
 
     subgraph SERVER["웹 서버 · Node.js :3000"]
         direction TB
-        API["Express API<br/>27개 엔드포인트"]
+        API["Express API<br/>28개 엔드포인트"]
         ENGINE["판단 로직<br/>재실 · 가동<br/>누출 · 과냉난방"]
         DB[("MySQL<br/>ecoguard · 27 tables")]
         API --> ENGINE
@@ -163,7 +163,7 @@ EcoGuard/
 │   └── README.md                 # 덤프 가져오기 · 관리자 계정 생성
 ├── 3. Web Dashboard/
 │   └── ecoguard-server/
-│       ├── server.js             # Express API + 판단 로직 (27개 엔드포인트)
+│       ├── server.js             # Express API + 판단 로직 (28개 엔드포인트)
 │       ├── .env.example          # 필요한 환경 변수 목록
 │       └── ecoguard-client/      # React + Vite 대시보드
 └── LICENSE
